@@ -4,7 +4,7 @@ This project studies why some Olist orders are delivered late and how delays rel
 
 
 
-\# E-commerce Sales and Delivery Analytics
+# E-commerce Sales and Delivery Analytics
 
 
 
