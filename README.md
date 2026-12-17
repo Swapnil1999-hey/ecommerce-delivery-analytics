@@ -8,7 +8,7 @@ This project studies why some Olist orders are delivered late and how delays rel
 
 
 
-\## Problem
+## Problem
 
 Why are some Olist orders delivered late, and how do delays relate to sales and review scores?
 
