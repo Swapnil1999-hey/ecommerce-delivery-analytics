@@ -10,6 +10,7 @@ WITH monthly AS (
 SELECT order_month, ROUND(revenue::numeric, 2) AS revenue
 FROM monthly
 ORDER BY order_month;
+
 --2. Addthe month-over-month growth percentage to query 1, using LAG().
 WITH monthly AS (
     SELECT DATE_TRUNC('month', o.order_purchase_timestamp)::date AS order_month,
@@ -52,6 +53,7 @@ SELECT order_year, sales_rank, category, ROUND(total_sales::numeric, 2) AS total
 FROM ranked
 WHERE sales_rank <= 3
 ORDER BY order_year, sales_rank;
+
 --4. Calculate a running total of revenue by month, using SUM() OVER (ORDER BY ...).
 WITH monthly AS (
     SELECT DATE_TRUNC('month', o.order_purchase_timestamp)::date AS order_month,
@@ -66,6 +68,7 @@ SELECT order_month,
        ROUND(SUM(revenue) OVER (ORDER BY order_month)::numeric, 2) AS running_revenue
 FROM monthly
 ORDER BY order_month;
+
 --5. Rank sellers by sales within each state and show the top 3 per state.
 WITH seller_sales AS (
     SELECT s.seller_state, oi.seller_id, SUM(oi.price) AS total_sales
@@ -83,6 +86,7 @@ SELECT seller_state, state_rank, seller_id, ROUND(total_sales::numeric, 2) AS to
 FROM ranked
 WHERE state_rank <= 3
 ORDER BY seller_state, state_rank;
+
 --6. Find each customer's order count and flag repeat customers. Use customer_unique_id, not customer_id.
 WITH customer_orders AS (
     SELECT c.customer_unique_id, COUNT(o.order_id) AS order_count
@@ -97,6 +101,7 @@ SELECT CASE WHEN order_count > 1 THEN 'Repeat' ELSE 'One-time' END AS customer_t
 FROM customer_orders
 GROUP BY customer_type
 ORDER BY customers DESC;
+
 --7. Calculate the average delivery days (purchase to delivery) by customer state, then rank the states from slowest to fastest.
 WITH delivery AS (
     SELECT c.customer_state,
@@ -113,6 +118,7 @@ SELECT customer_state,
 FROM delivery
 GROUP BY customer_state
 ORDER BY slowest_rank;
+
 --8. Calculate the late delivery percentage by month, and the difference from the previous month.
 WITH monthly AS (
     SELECT DATE_TRUNC('month', order_purchase_timestamp)::date AS order_month,
